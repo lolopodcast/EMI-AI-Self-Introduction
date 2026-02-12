@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI-AI: Personal Introduction</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable manual dark mode toggle
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* BCG / Professional Consultant Style - Green & Gold Palette */
+        :root {
+            /* Palette Definition */
+            --bcg-green: #0F4C3A; /* Deep Forest Green - Professional, Trustworthy */
+            --bcg-gold: #C5A059;  /* Muted Gold - Premium Accent */
+            --bcg-gold-hover: #b08d4d;
+            
+            /* Light Mode Variables */
+            --bg-body: #F4F6F8;
+            --bg-card: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #555555;
+            --border-color: #e2e8f0;
+            --section-bg: #f8fafc;
+        }
+
+        /* Dark Mode Variables (Default) */
+        .dark:root {
+            --bg-body: #0f172a; /* Slate 900 */
+            --bg-card: #1e293b; /* Slate 800 */
+            --text-main: #f1f5f9; /* Slate 100 */
+            --text-muted: #94a3b8; /* Slate 400 */
+            --border-color: #334155;
+            --section-bg: #15202e;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Typography Hierarchy */
+        h1 { font-size: 1.5rem; letter-spacing: -0.025em; }
+        h2 { font-size: 1.875rem; letter-spacing: -0.025em; line-height: 1.2; }
+        h3 { font-size: 1.25rem; font-weight: 700; }
+        
+        /* Card Styling */
+        .consulting-card {
+            background: var(--bg-card);
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--bcg-gold);
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .consulting-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Navigation Buttons */
+        .nav-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+        .nav-btn:hover {
+            border-color: var(--bcg-gold);
+            color: var(--bcg-gold);
+        }
+
+        /* Tabs */
+        .tab-btn {
+            border-bottom: 3px solid transparent;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover {
+            color: var(--bcg-gold);
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid var(--bcg-gold);
+            color: var(--bcg-gold);
+            font-weight: 700;
+        }
+
+        /* Prompt Box & Notes */
+        .prompt-box {
+            background-color: var(--section-bg);
+            border-left: 4px solid var(--bcg-green);
+            font-family: 'Courier New', Courier, monospace;
+            position: relative;
+        }
+
+        .note-box {
+            background-color: rgba(197, 160, 89, 0.1); /* Gold tint */
+            border-left: 4px solid var(--bcg-gold);
+        }
+        .dark .note-box {
+            background-color: rgba(197, 160, 89, 0.05);
+        }
+
+        /* Recorder Styles (Audio & Video) */
+        .recorder-ui {
+            background: var(--section-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        .rec-dot {
+            height: 10px; width: 10px; background-color: #ef4444; border-radius: 50%; display: inline-block; margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        /* CEFR Table Styles */
+        .cefr-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .cefr-a { background-color: #2E8B57; } /* SeaGreen */
+        .cefr-b { background-color: #DAA520; } /* GoldenRod */
+        .cefr-c { background-color: #B22222; } /* FireBrick */
+
+        /* Quiz Styles */
+        .quiz-option {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .quiz-option.selected {
+            background-color: var(--bcg-gold);
+            color: white;
+            border-color: var(--bcg-gold);
+        }
+        .quiz-option.correct {
+            background-color: #10b981; /* Emerald 500 */
+            color: white;
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background-color: #ef4444; /* Red 500 */
+            color: white;
+            border-color: #ef4444;
+        }
+
+        /* Utility */
+        .hidden-content { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: var(--bcg-green); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--bcg-gold); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation / Header -->
+    <header class="bg-[var(--bg-card)] shadow-md sticky top-0 z-50 border-b border-[var(--border-color)] transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Left: Brand / Topic -->
+                <div class="flex items-center cursor-pointer group" onclick="scrollToTop()">
+                    <div class="w-10 h-10 bg-[var(--bcg-green)] rounded flex items-center justify-center text-[var(--bcg-gold)] mr-3 shadow-sm group-hover:bg-[#0b382b] transition">
+                        <i class="fa-solid fa-user-tie text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-[var(--text-main)] leading-none tracking-tight">EMI-AI</h1>
+                        <p class="text-xs text-[var(--bcg-gold)] font-bold uppercase tracking-wider mt-1">Personal Introduction</p>
+                    </div>
+                </div>
+
+                <!-- Right: Controls -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    
+                    <!-- Audio Guide (TTS) -->
+                    <button id="tts-btn" onclick="toggleSpeech()" class="nav-btn w-9 h-9 rounded-full flex items-center justify-center text-sm" title="Audio Guide">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-btn" onclick="toggleTheme()" class="nav-btn w-9 h-9 rounded-full flex items-center justify-center text-sm" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-sun"></i> 
+                    </button>
+
+                    <!-- Language Toggle -->
+                    <button onclick="toggleLanguageBtn()" class="nav-btn px-3 py-1.5 rounded-full flex items-center space-x-2 text-xs font-bold tracking-wider w-20 justify-center">
+                        <span id="lang-label">繁中</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full" id="main-content">
+        
+        <!-- Hero Section -->
+        <div class="mb-8 text-center fade-in">
+            <h2 class="text-3xl font-bold text-[var(--text-main)] mb-3">
+                <span class="lang-zh hidden-content">自我介紹專案：從真實到 AI 賦能</span>
+                <span class="lang-en">Self-Introduction Project: From Authentic to AI-Enhanced</span>
+            </h2>
+            <p class="text-[var(--text-muted)] max-w-2xl mx-auto text-lg">
+                <span class="lang-zh hidden-content">本學期第一項任務，旨在建立連結、練習口說，並掌握 AI 工具。</span>
+                <span class="lang-en">Your first mission to build connections, practice speaking, and master AI tools.</span>
+            </p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex justify-center border-b border-[var(--border-color)] mb-8 overflow-x-auto sticky top-16 bg-[var(--bg-body)] z-40 py-2 transition-colors duration-300">
+            <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn active px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+                <span class="lang-zh hidden-content">專案總覽</span><span class="lang-en">Project Overview</span>
+            </button>
+            <button onclick="switchTab('week1')" id="btn-week1" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+                <span class="lang-zh hidden-content">Week 1: 真人版</span><span class="lang-en">Week 1: Authentic Self</span>
+            </button>
+            <button onclick="switchTab('week2')" id="btn-week2" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+                <span class="lang-zh hidden-content">Week 2: AI 賦能版</span><span class="lang-en">Week 2: AI-Enhanced Self</span>
+            </button>
+            <button onclick="switchTab('cefr')" id="btn-cefr" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+                <span class="lang-zh hidden-content">CEFR 參考</span><span class="lang-en">CEFR Levels</span>
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-area">
+            
+            <!-- TAB 1: OVERVIEW -->
+            <div id="tab-overview" class="tab-content fade-in">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="consulting-card p-6">
+                        <h3 class="text-xl font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                            <i class="fa-solid fa-bullseye mr-2 text-[var(--bcg-gold)]"></i>
+                            <span class="lang-zh hidden-content">學習目標</span><span class="lang-en">Objectives</span>
+                        </h3>
+                        <ul class="space-y-4 text-[var(--text-muted)]">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs"></i>
+                                <div>
+                                    <span class="lang-zh hidden-content block font-bold text-[var(--text-main)]">連結 (Connect)</span>
+                                    <span class="lang-en block font-bold text-[var(--text-main)]">Connect</span>
+                                    <span class="lang-zh hidden-content text-sm">透過影片認識同學，增加組織歸屬感。</span>
+                                    <span class="lang-en text-sm">Build a sense of belonging by getting to know your peers.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs"></i>
+                                <div>
+                                    <span class="lang-zh hidden-content block font-bold text-[var(--text-main)]">口說 (Speak)</span>
+                                    <span class="lang-en block font-bold text-[var(--text-main)]">Speak</span>
+                                    <span class="lang-zh hidden-content text-sm">增進英文聽、說、讀、寫能力。</span>
+                                    <span class="lang-en text-sm">Improve English listening, speaking, reading, and writing skills.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs"></i>
+                                <div>
+                                    <span class="lang-zh hidden-content block font-bold text-[var(--text-main)]">升級 (Upgrade)</span>
+                                    <span class="lang-en block font-bold text-[var(--text-main)]">Upgrade</span>
+                                    <span class="lang-zh hidden-content text-sm">善用 GenAI 工具協助自主學習 (SDL)。</span>
+                                    <span class="lang-en text-sm">Utilize GenAI tools for Self-Directed Learning (SDL).</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="consulting-card p-6" style="border-top-color: var(--bcg-green);">
+                        <h3 class="text-xl font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                            <i class="fa-solid fa-circle-question mr-2 text-[var(--bcg-green)]"></i>
+                            <span class="lang-zh hidden-content">核心四問 (Key Questions)</span><span class="lang-en">The 4 Key Questions</span>
+                        </h3>
+                        <p class="text-xs text-[var(--text-muted)] mb-4 italic">
+                            <span class="lang-zh hidden-content">請參考您填寫的個人資料表下半部：</span>
+                            <span class="lang-en">Based on the bottom half of your Personal Info Form:</span>
+                        </p>
+                        <div class="space-y-3 text-sm text-[var(--text-main)]">
+                            <div class="p-3 bg-[var(--section-bg)] rounded border-l-2 border-[var(--bcg-gold)]">
+                                <strong class="block mb-1">1. Personal Introduction</strong>
+                                <span class="lang-zh hidden-content text-[var(--text-muted)]">包括個人特質、興趣、家庭與成長背景。</span>
+                                <span class="lang-en text-[var(--text-muted)]">Include personality, interests, family background, and upbringing.</span>
+                            </div>
+                            <div class="p-3 bg-[var(--section-bg)] rounded border-l-2 border-[var(--bcg-gold)]">
+                                <strong class="block mb-1">2. Extracurricular Experience</strong>
+                                <span class="lang-zh hidden-content text-[var(--text-muted)]">包括全職兼職工作、實習、校內外競賽、社團、服務經歷等。</span>
+                                <span class="lang-en text-[var(--text-muted)]">Include internships, part-time/full-time jobs, competitions, clubs, and volunteer service.</span>
+                            </div>
+                            <div class="p-3 bg-[var(--section-bg)] rounded border-l-2 border-[var(--bcg-gold)]">
+                                <strong class="block mb-1">3. Motivation & Expectation</strong>
+                                <span class="lang-zh hidden-content text-[var(--text-muted)]">為什麼選這門課？目標是什麼？</span>
+                                <span class="lang-en text-[var(--text-muted)]">Why did you choose this course? What are your goals?</span>
+                            </div>
+                            <div class="p-3 bg-[var(--section-bg)] rounded border-l-2 border-[var(--bcg-gold)]">
+                                <strong class="block mb-1">4. Most Needed Assistance</strong>
+                                <span class="lang-zh hidden-content text-[var(--text-muted)]">具體挑戰或需要的協助。</span>
+                                <span class="lang-en text-[var(--text-muted)]">Specific challenges or assistance needed.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: WEEK 1 -->
+            <div id="tab-week1" class="tab-content hidden fade-in">
+                <div class="consulting-card p-8 max-w-4xl mx-auto border-t-4" style="border-top-color: var(--bcg-gold);">
+                    <div class="flex justify-between items-start mb-6 border-b border-[var(--border-color)] pb-4">
+                        <div>
+                            <span class="bg-[var(--bcg-gold)] text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Week 1 Homework</span>
+                            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-2">
+                                <span class="lang-zh hidden-content">任務：真實的自我 (Video V.1)</span><span class="lang-en">Task: The Authentic Self (Video V.1)</span>
+                            </h2>
+                        </div>
+                        <i class="fa-solid fa-video text-4xl text-[var(--border-color)]"></i>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="flex">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md">1</div>
+                            <div class="ml-5">
+                                <h4 class="text-lg font-bold text-[var(--text-main)]">
+                                    <span class="lang-zh hidden-content">準備內容</span><span class="lang-en">Prepare Content</span>
+                                </h4>
+                                <p class="text-[var(--text-muted)] mt-1 text-sm">
+                                    <span class="lang-zh hidden-content">回顧您的「個人資料表」，針對「核心四問」(含家庭與工作經歷) 準備簡短的回答。</span>
+                                    <span class="lang-en">Review your "Personal Info Form". Prepare short answers for the "4 Key Questions" (incl. family & work).</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md">2</div>
+                            <div class="ml-5 w-full">
+                                <h4 class="text-lg font-bold text-[var(--text-main)]">
+                                    <span class="lang-zh hidden-content">錄製影片 (1 min +/-5 sec)</span><span class="lang-en">Record Video (1 min +/-5 sec)</span>
+                                </h4>
+                                <p class="text-[var(--text-muted)] mt-1 text-sm mb-4">
+                                    <span class="lang-zh hidden-content">使用下方工具或手機。不需要完美的劇本，重點是真實呈現。<br><strong class="text-[var(--bcg-gold)]">註：可以使用其他工具或內建相機錄製 (尤其是 Apple/iOS 使用者)。</strong></span>
+                                    <span class="lang-en">Use the tool below or your phone. Focus on authenticity. Keep it under 60 seconds.<br><strong class="text-[var(--bcg-gold)]">Note: You can also use other tools to record (especially for Apple/iOS users).</strong></span>
+                                </p>
+
+                                <div class="recorder-ui p-4 text-center max-w-lg mx-auto">
+                                    <h5 class="text-sm font-bold text-[var(--bcg-green)] mb-2 uppercase tracking-wide">
+                                        <i class="fa-solid fa-video mr-1"></i>
+                                        <span class="lang-zh hidden-content">線上錄影</span><span class="lang-en">Web Recorder</span>
+                                    </h5>
+                                    <div class="relative bg-black rounded-lg overflow-hidden aspect-video mx-auto mb-4 border border-[var(--border-color)] shadow-inner group">
+                                        <video id="liveVideo" autoplay muted playsinline class="w-full h-full object-cover"></video>
+                                        <video id="recordedVideo" controls playsinline class="w-full h-full object-cover hidden"></video>
+                                        <div id="cameraPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-white/40 bg-gray-900/50">
+                                            <i class="fa-solid fa-camera text-4xl mb-2"></i>
+                                            <span class="text-xs">Camera Preview</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-center space-x-3 mb-3">
+                                        <button id="startVideoBtn" class="px-4 py-2 bg-[var(--bcg-green)] text-white rounded hover:bg-[#0b382b] transition flex items-center shadow-sm">
+                                            <i class="fa-solid fa-circle text-red-400 mr-2 text-[10px] animate-pulse"></i> 
+                                            <span class="lang-zh hidden-content">開始錄影</span><span class="lang-en">Start Rec</span>
+                                        </button>
+                                        <button id="stopVideoBtn" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition opacity-50 cursor-not-allowed shadow-sm" disabled>
+                                            <span class="lang-zh hidden-content">停止</span><span class="lang-en">Stop</span>
+                                        </button>
+                                    </div>
+                                    <div id="videoDownloadArea" class="hidden animate-fade-in">
+                                        <a id="downloadVideoLink" class="inline-flex items-center px-4 py-2 bg-[var(--bcg-gold)] hover:bg-[#b08d4d] text-white text-sm font-bold rounded transition shadow-md cursor-pointer">
+                                            <i class="fa-solid fa-download mr-2"></i> 
+                                            <span class="lang-zh hidden-content">下載影片</span><span class="lang-en">Download Video</span>
+                                        </a>
+                                        <p class="text-xs text-[var(--text-muted)] mt-2">
+                                            <span class="lang-zh hidden-content">下載後請上傳至 YouTube (Unlisted)。</span><span class="lang-en">Download and upload to YouTube (Unlisted).</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md">3</div>
+                            <div class="ml-5">
+                                <h4 class="text-lg font-bold text-[var(--text-main)]">
+                                    <span class="lang-zh hidden-content">上傳與分享</span><span class="lang-en">Upload & Share</span>
+                                </h4>
+                                <p class="text-[var(--text-muted)] mt-1 text-sm">
+                                    <span class="lang-zh hidden-content">將影片上傳至 YouTube (設為不公開 Unlisted)，並將連結貼到 Moodle 指定討論區。</span>
+                                    <span class="lang-en">Upload to YouTube (set as Unlisted). Post the link to the designated Moodle forum.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: WEEK 2 -->
+            <div id="tab-week2" class="tab-content hidden fade-in">
+                <div class="consulting-card p-8 max-w-5xl mx-auto border-t-4" style="border-top-color: var(--bcg-green);">
+                     <div class="flex justify-between items-start mb-6 border-b border-[var(--border-color)] pb-4">
+                        <div>
+                            <span class="bg-[var(--bcg-green)] text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Week 2 Homework</span>
+                            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-2">
+                                <span class="lang-zh hidden-content">任務：AI 賦能的自我 (Video V.2)</span><span class="lang-en">Task: The AI-Enhanced Self (Video V.2)</span>
+                            </h2>
+                        </div>
+                        <i class="fa-solid fa-robot text-4xl text-[var(--border-color)]"></i>
+                    </div>
+
+                    <div class="mb-10">
+                        <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center">
+                             <span class="w-6 h-6 rounded bg-[var(--text-main)] text-[var(--bg-card)] flex items-center justify-center text-xs mr-2">A</span>
+                             Step A: Collaborate with ChatGPT (Voice Mode)
+                        </h3>
+                        <div class="note-box p-4 mb-4 rounded text-sm text-[var(--text-main)]">
+                            <h4 class="font-bold mb-2 flex items-center">
+                                <i class="fa-solid fa-headphones mr-2"></i>
+                                <span class="lang-zh hidden-content">如何進行語音互動 (Voice Interaction Guide):</span><span class="lang-en">How to Interact (Voice Mode Guide):</span>
+                            </h4>
+                            <ul class="list-disc list-inside space-y-1 ml-1 text-[var(--text-muted)]">
+                                <li>
+                                    <span class="lang-zh hidden-content">使用 ChatGPT App 的<strong>語音模式</strong>（耳機圖示）直接對話，不只是打字。</span>
+                                    <span class="lang-en">Use the <strong>Voice Mode</strong> (Headphone icon) in the ChatGPT App to talk directly, not just typing.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-zh hidden-content">從<strong>輕鬆閒聊</strong>開始，一次說一兩句簡單的英文。</span>
+                                    <span class="lang-en">Start with <strong>casual chat</strong>. Speak 1-2 simple sentences at a time.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-zh hidden-content"><strong>逐步帶入</strong>那四個核心問題，自然對話即可，不用硬性的一問一答。</span>
+                                    <span class="lang-en"><strong>Gradually cover</strong> the 4 core questions naturally. No need for rigid Q&A.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-zh hidden-content">最後請 AI 根據對話內容，整理並生成<strong>1分鐘的自介講稿</strong>。</span>
+                                    <span class="lang-en">Finally, ask AI to summarize your chat into a <strong>1-minute speech script</strong>.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-xs text-[var(--text-muted)] mb-2 uppercase tracking-wide font-bold">
+                                <span class="lang-zh hidden-content">備用指令 (若無法使用語音)</span><span class="lang-en">Backup Text Prompt (If Voice Mode unavailable)</span>
+                            </p>
+                            <div class="prompt-box p-4 rounded relative group">
+                                <button onclick="copyToClipboard()" class="absolute top-2 right-2 bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[var(--bcg-gold)] text-[var(--text-main)] font-semibold py-1 px-2 rounded shadow-sm text-xs transition flex items-center">
+                                    <i class="fa-regular fa-copy mr-1"></i> 
+                                    <span class="lang-zh hidden-content">複製</span><span class="lang-en">Copy</span>
+                                </button>
+                                <pre id="prompt-text" class="whitespace-pre-wrap text-xs text-[var(--text-main)] leading-relaxed overflow-x-auto">Hi ChatGPT, act as my English Interview Coach. I need to prepare a 1-minute self-introduction.
+Please ask me these 4 questions one by one:
+1. Personal Intro (Personality, Family, Upbringing)
+2. Extracurriculars (Jobs, Internships, Clubs, Service)
+3. Motivation & Goals
+4. Needed Assistance
+After we finish, please summarize our chat into a natural 1-minute speech script for me.</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                             <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                                <span class="w-6 h-6 rounded bg-[var(--text-main)] text-[var(--bg-card)] flex items-center justify-center text-xs mr-2">B</span>
+                                Voice Recording (1 min +/- 5 sec)
+                            </h3>
+                            <p class="text-[var(--text-muted)] text-sm mb-3">
+                                <span class="lang-zh hidden-content">朗讀 AI 生成的講稿。可在此直接錄音並下載。<br><strong class="text-[var(--bcg-gold)]">註：可以使用其他工具或內建語音備忘錄錄製 (尤其是 Apple/iOS 使用者)。</strong></span>
+                                <span class="lang-en">Read the AI script. Record and download your audio here.<br><strong class="text-[var(--bcg-gold)]">Note: You can also use other tools to record (especially for Apple/iOS users).</strong></span>
+                            </p>
+                            <div class="recorder-ui p-4 text-center">
+                                <div id="recording-status" class="text-xs font-bold text-[var(--bcg-green)] mb-3 h-4">
+                                    Ready to Record
+                                </div>
+                                <div class="flex justify-center space-x-4 mb-4">
+                                    <button id="recordButton" class="w-12 h-12 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center shadow transition-transform active:scale-95" title="Start Recording">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                    <button id="stopButton" class="w-12 h-12 rounded-full bg-gray-600 text-white flex items-center justify-center shadow transition-transform active:scale-95 cursor-not-allowed opacity-50" disabled title="Stop Recording">
+                                        <i class="fa-solid fa-stop"></i>
+                                    </button>
+                                </div>
+                                <audio id="audioPlayback" controls class="w-full h-8 mb-3 hidden"></audio>
+                                <a id="downloadLink" class="hidden inline-flex items-center px-4 py-2 bg-[var(--bcg-green)] hover:bg-[#0b382b] text-white text-sm font-bold rounded transition">
+                                    <i class="fa-solid fa-download mr-2"></i> Download Audio
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                             <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                                <span class="w-6 h-6 rounded bg-[var(--text-main)] text-[var(--bg-card)] flex items-center justify-center text-xs mr-2">C</span>
+                                Visual (D-ID)
+                            </h3>
+                            <ul class="text-[var(--text-muted)] text-sm space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mt-1 mr-2 text-[var(--bcg-green)]"></i>
+                                    <span>
+                                        <span class="lang-zh hidden-content">前往 <a href="https://www.d-id.com/" target="_blank" class="text-[var(--bcg-gold)] hover:underline font-bold">D-ID 網站</a>。</span>
+                                        <span class="lang-en">Go to <a href="https://www.d-id.com/" target="_blank" class="text-[var(--bcg-gold)] hover:underline font-bold">D-ID website</a>.</span>
+                                    </span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-image mt-1 mr-2 text-[var(--bcg-green)]"></i>
+                                    <span>
+                                        <span class="lang-zh hidden-content">上傳專業大頭照 + 剛才下載的錄音檔。</span>
+                                        <span class="lang-en">Upload pro photo + the audio file you just downloaded.</span>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-[var(--bg-body)] p-4 rounded border border-[var(--border-color)] flex items-start">
+                        <i class="fa-solid fa-cloud-arrow-up text-[var(--bcg-green)] mt-1 mr-3"></i>
+                        <div>
+                            <strong class="block text-[var(--text-main)] mb-1">
+                                <span class="lang-zh hidden-content">繳交清單 (Submission Checklist)</span><span class="lang-en">Submission Checklist</span>
+                            </strong>
+                            <p class="text-sm text-[var(--text-muted)]">
+                                1. D-ID Video Link (YouTube)<br>
+                                2. ChatGPT Conversation Link
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CEFR (UPDATED) -->
+            <div id="tab-cefr" class="tab-content hidden fade-in">
+                <div class="consulting-card p-8 max-w-6xl mx-auto border-t-4" style="border-top-color: #2E8B57;">
+                    <div class="flex justify-between items-start mb-8 border-b border-[var(--border-color)] pb-4">
+                        <div>
+                            <span class="bg-[#2E8B57] text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Reference</span>
+                            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-2">
+                                <span class="lang-zh hidden-content">CEFR 全球分級表</span>
+                                <span class="lang-en">CEFR Global Scale</span>
+                            </h2>
+                            <p class="text-[var(--text-muted)] text-sm mt-1">
+                                <span class="lang-zh hidden-content">歐洲語言共同參考架構：學習、教學、評量</span>
+                                <span class="lang-en">Common European Framework of Reference for Languages: learning, teaching, assessment</span>
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-layer-group text-4xl text-[var(--border-color)]"></i>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-6 mb-12">
+                        
+                        <!-- Proficient User -->
+                        <div class="space-y-6">
+                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2">
+                                <i class="fa-solid fa-star text-[#B22222] mr-2"></i> 
+                                <span class="lang-zh hidden-content">精通使用者</span><span class="lang-en">Proficient User</span>
+                            </h3>
+                            
+                            <!-- C2 -->
+                            <div id="cefr-c2-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="cefr-badge cefr-c m-0">C2</span>
+                                    <button onclick="speakSpecific(this, 'cefr-c2-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-sm text-[var(--text-main)] leading-relaxed">
+                                    <span class="lang-en">Can understand with ease virtually everything heard or read. Can summarise information from different spoken and written sources, reconstructing arguments and accounts in a coherent presentation. Can express him/herself spontaneously, very fluently and precisely, differentiating finer shades of meaning even in more complex situations.</span>
+                                    <span class="lang-zh hidden-content">能毫不費力地理解幾乎所有聽到或讀到的內容。能彙整來自不同口說與書面來源的資訊，並在連貫的表達中重構論點與敘述。能自發、非常流暢且精準地表達，即使在較複雜的情況下也能區分細微的語意差別。</span>
+                                </p>
+                            </div>
+
+                            <!-- C1 -->
+                            <div id="cefr-c1-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="cefr-badge cefr-c m-0">C1</span>
+                                    <button onclick="speakSpecific(this, 'cefr-c1-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-sm text-[var(--text-main)] leading-relaxed">
+                                    <span class="lang-en">Can understand a wide range of demanding, longer texts, and recognise implicit meaning. Can express him/herself fluently and spontaneously without much obvious searching for expressions. Can use language flexibly and effectively for social, academic and professional purposes. Can produce clear, well-structured, detailed text on complex subjects, showing controlled use of organisational patterns, connectors and cohesive devices.</span>
+                                    <span class="lang-zh hidden-content">能理解廣泛且高難度的長篇文章，並辨識隱含的意義。能流暢且自發地表達，不需明顯尋找合適的詞彙。能靈活且有效地將語言運用於社交、學術及專業目的。能針對複雜主題產出清晰、結構良好且詳細的文本，展現對組織模式、連接詞及銜接手段的掌握。</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Independent User -->
+                        <div class="space-y-6">
+                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2">
+                                <i class="fa-solid fa-user-check text-[#DAA520] mr-2"></i> 
+                                <span class="lang-zh hidden-content">獨立使用者</span><span class="lang-en">Independent User</span>
+                            </h3>
+
+                            <!-- B2 -->
+                            <div id="cefr-b2-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="cefr-badge cefr-b m-0">B2</span>
+                                    <button onclick="speakSpecific(this, 'cefr-b2-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-sm text-[var(--text-main)] leading-relaxed">
+                                    <span class="lang-en">Can understand the main ideas of complex text on both concrete and abstract topics, including technical discussions in his/her field of specialisation. Can interact with a degree of fluency and spontaneity that makes regular interaction with native speakers quite possible without strain for either party. Can produce clear, detailed text on a wide range of subjects and explain a viewpoint on a topical issue giving the advantages and disadvantages of various options.</span>
+                                    <span class="lang-zh hidden-content">能理解具體和抽象主題之複雜文章的主要思想，包含其專業領域的技術討論。能以一定程度的流暢性和自發性與母語人士進行常規互動，雙方都不會感到吃力。能針對廣泛主題產出清晰、詳細的文本，並能針對時事議題解釋觀點，提出各種選項的優缺點。</span>
+                                </p>
+                            </div>
+
+                            <!-- B1 -->
+                            <div id="cefr-b1-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="cefr-badge cefr-b m-0">B1</span>
+                                    <button onclick="speakSpecific(this, 'cefr-b1-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-sm text-[var(--text-main)] leading-relaxed">
+                                    <span class="lang-en">Can understand the main points of clear standard input on familiar matters regularly encountered in work, school, leisure, etc. Can deal with most situations likely to arise whilst travelling in an area where the language is spoken. Can produce simple connected text on topics which are familiar or of personal interest. Can describe experiences and events, dreams, hopes and ambitions and briefly give reasons and explanations for opinions and plans.</span>
+                                    <span class="lang-zh hidden-content">能理解在工作、學校、休閒等場合經常遇到的熟悉事物之清晰標準輸入的要點。能應付在該語言地區旅遊時可能發生的大多數情況。能針對熟悉或個人感興趣的主題產出簡單且連貫的文本。能描述經驗、事件、夢想、希望和抱負，並能簡要說明意見和計畫的理由及解釋。</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Basic User -->
+                        <div class="space-y-6">
+                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2">
+                                <i class="fa-solid fa-seedling text-[#2E8B57] mr-2"></i> 
+                                <span class="lang-zh hidden-content">基礎使用者</span><span class="lang-en">Basic User</span>
+                            </h3>
+
+                            <!-- A2 -->
+                            <div id="cefr-a2-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="cefr-badge cefr-a m-0">A2</span>
+                                    <button onclick="speakSpecific(this, 'cefr-a2-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-sm text-[var(--text-main)] leading-relaxed">
+                                    <span class="lang-en">Can understand sentences and frequently used expressions related to areas of most immediate relevance (e.g. very basic personal and family information, shopping, local geography, employment). Can communicate in simple and routine tasks requiring a simple and direct exchange of information on familiar and routine matters. Can describe in simple terms aspects of his/her background, immediate environment and matters in areas of immediate need.</span>
+                                    <span class="lang-zh hidden-content">能理解與最直接相關領域（例如：非常基本的個人和家庭資訊、購物、當地地理、就業）的句子和常用表達。能在需要簡單直接交換熟悉與日常事務資訊的簡單常規任務中進行溝通。能用簡單的詞彙描述自身背景、周遭環境以及最迫切需求領域的事物。</span>
+                                </p>
+                            </div>
+
+                            <!-- A1 -->
+                            <div id="cefr-a1-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="cefr-badge cefr-a m-0">A1</span>
+                                    <button onclick="speakSpecific(this, 'cefr-a1-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                <p class="text-sm text-[var(--text-main)] leading-relaxed">
+                                    <span class="lang-en">Can understand and use familiar everyday expressions and very basic phrases aimed at the satisfaction of needs of a concrete type. Can introduce him/herself and others and can ask and answer questions about personal details such as where he/she lives, people he/she knows and things he/she has. Can interact in a simple way provided the other person talks slowly and clearly and is prepared to help.</span>
+                                    <span class="lang-zh hidden-content">能理解並運用熟悉的日常表達方式和最基本的短語來滿足具體需求。能介紹自己與他人，並能針對個人細節（如住處、認識的人、擁有的事物）提問與回答。如果對方說話緩慢清晰且願意協助，能以簡單的方式進行互動。</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CEFR Quiz Section -->
+                    <div class="border-t-2 border-[var(--border-color)] pt-8 mt-4" id="quiz-section">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-[var(--text-main)] flex items-center">
+                                <i class="fa-solid fa-clipboard-question text-[var(--bcg-gold)] mr-2"></i>
+                                <span class="lang-zh hidden-content">CEFR 小測驗 (自我挑戰)</span>
+                                <span class="lang-en">CEFR Quick Quiz (Challenge Yourself)</span>
+                            </h3>
+                            <span class="text-sm font-bold text-[var(--text-muted)] bg-[var(--section-bg)] px-3 py-1 rounded border border-[var(--border-color)]">
+                                <span class="lang-zh hidden-content">進度: </span><span class="lang-en">Set: </span>
+                                <span id="quiz-progress">1 / 3</span>
+                            </span>
+                        </div>
+                        
+                        <!-- Quiz Container injected by JS -->
+                        <div id="quiz-container" class="space-y-4 mb-6"></div>
+
+                        <!-- Quiz Controls -->
+                        <div class="flex items-center justify-between border-t border-[var(--border-color)] pt-4">
+                            <div id="quiz-result" class="text-lg font-bold text-[var(--bcg-green)] hidden">
+                                <span class="lang-zh hidden-content">答對率: </span><span class="lang-en">Score: </span>
+                                <span id="quiz-score">0</span>%
+                            </div>
+                            <div class="flex space-x-3 ml-auto">
+                                <button id="quiz-submit-btn" onclick="submitQuiz()" class="px-6 py-2 bg-[var(--bcg-green)] hover:bg-[#0b382b] text-white font-bold rounded shadow transition">
+                                    <span class="lang-zh hidden-content">送出答案</span><span class="lang-en">Submit Answers</span>
+                                </button>
+                                <button id="quiz-next-btn" onclick="nextQuizSet()" class="hidden px-6 py-2 bg-[var(--bcg-gold)] hover:bg-[#b08d4d] text-white font-bold rounded shadow transition">
+                                    <span class="lang-zh hidden-content">下一組 / 再試一次</span><span class="lang-en">Next 4 Questions / Try Again</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div> <!-- End Content Area -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--bg-card)] border-t border-[var(--border-color)] h-auto md:h-8 py-2 md:py-0 mt-8 text-xs flex items-center z-40 relative">
+        <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center justify-between text-[var(--text-muted)] gap-2">
+            
+            <!-- Left: Copyright & Version -->
+            <div class="flex-1 flex flex-col md:flex-row items-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 text-center md:text-left w-full md:w-auto">
+                <span class="truncate">&copy; 2026 EMI-AI by <a href="mailto:smlo@ncnu.edu.tw" class="text-[var(--bcg-green)] hover:text-[var(--bcg-gold)] font-bold transition">Prof. Shihmin Lo</a></span>
+                <span class="hidden md:inline text-[var(--border-color)]">|</span>
+                <span class="whitespace-nowrap">Version: V3.1 (<span id="date-version"></span>)</span>
+            </div>
+
+            <!-- Center: Instructor Profile -->
+            <div class="flex-1 flex justify-center w-full md:w-auto truncate">
+                <span>Instructor: <a href="https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo" target="_blank" class="text-[var(--bcg-green)] hover:text-[var(--bcg-gold)] font-bold transition"><i class="fa-solid fa-user-graduate mr-1"></i>Prof. Shihmin Lo</a></span>
+            </div>
+
+            <!-- Right: Empty (for balancing) -->
+            <div class="flex-1 hidden md:block w-full md:w-auto"></div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Dark Mode / Theme Logic ---
+        const htmlElement = document.documentElement;
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = themeBtn.querySelector('i');
+
+        if (localStorage.theme === 'light') {
+            htmlElement.classList.remove('dark');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        } else {
+            htmlElement.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        function toggleTheme() {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // --- 2. Language Toggle Logic ---
+        let currentLang = 'en'; 
+        
+        function applyLanguage() {
+            const zhElements = document.querySelectorAll('.lang-zh');
+            const enElements = document.querySelectorAll('.lang-en');
+            const btnLabel = document.getElementById('lang-label');
+            
+            if (currentLang === 'zh') {
+                enElements.forEach(el => el.classList.add('hidden-content'));
+                zhElements.forEach(el => el.classList.remove('hidden-content'));
+                if(btnLabel) btnLabel.innerText = "ENG";
+            } else {
+                zhElements.forEach(el => el.classList.add('hidden-content'));
+                enElements.forEach(el => el.classList.remove('hidden-content'));
+                if(btnLabel) btnLabel.innerText = "繁中"; 
+            }
+        }
+
+        function toggleLanguageBtn() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            applyLanguage();
+            // Stop speech if language switches
+            if(isSpeaking) stopSpeech();
+        }
+
+        // --- 3. Tab Switching Logic ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('fade-in'); 
+            });
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            const selectedContent = document.getElementById('tab-' + tabName);
+            selectedContent.classList.remove('hidden');
+            void selectedContent.offsetWidth; 
+            selectedContent.classList.add('fade-in');
+            
+            document.getElementById('btn-' + tabName).classList.add('active');
+
+            // Scroll to Top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 4. Copy to Clipboard ---
+        function copyToClipboard() {
+            const textToCopy = document.getElementById('prompt-text').innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert(currentLang === 'zh' ? "已複製！" : "Copied!");
+            }).catch(err => console.error('Failed to copy: ', err));
+        }
+
+        // --- 5. Footer Date ---
+        const today = new Date();
+        document.getElementById('date-version').innerText = today.toISOString().split('T')[0];
+
+        // --- 6. Robust TTS (Text-to-Speech) Logic ---
+        let synth = window.speechSynthesis;
+        let isSpeaking = false;
+        let currentSpeakerBtn = null;
+
+        function stopSpeech() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            isSpeaking = false;
+            
+            if (currentSpeakerBtn) {
+                currentSpeakerBtn.querySelector('i').className = "fa-solid fa-volume-high";
+                currentSpeakerBtn.classList.remove('text-[var(--bcg-gold)]', 'border-[var(--bcg-gold)]');
+                currentSpeakerBtn = null;
+            }
+            
+            const mainTtsBtn = document.getElementById('tts-btn');
+            if (mainTtsBtn) {
+                mainTtsBtn.querySelector('i').className = "fa-solid fa-volume-high";
+                mainTtsBtn.classList.remove('text-[var(--bcg-gold)]', 'border-[var(--bcg-gold)]');
+            }
+        }
+
+        // Safely extract text without relying on layout rendering (innerText fails on hidden objects)
+        function extractTextFromElement(element) {
+            const clone = element.cloneNode(true);
+            const classToRemove = currentLang === 'zh' ? '.lang-en' : '.lang-zh';
+            clone.querySelectorAll(classToRemove).forEach(el => el.remove());
+            
+            clone.querySelectorAll('.hidden-content, i, script, style, .recorder-ui, button').forEach(el => el.remove());
+            
+            // Add punctuation to block-level elements for proper TTS chunking / pausing
+            const blockTags = clone.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, .cefr-badge, .block, dt, dd');
+            blockTags.forEach(el => {
+                let t = el.textContent.trim();
+                if (t && !t.match(/[.!?。？！:]$/)) {
+                    el.appendChild(document.createTextNode('. '));
+                }
+            });
+
+            // Extract pure text content from memory
+            let text = clone.textContent || "";
+            return text.replace(/\s+/g, ' ').trim();
+        }
+
+        function speakText(text, btnElement) {
+            stopSpeech();
+
+            if (!text || text === "") return;
+
+            // Chunk text by punctuation to bypass browser TTS limits
+            const chunks = text.match(/[^.!?。？！]+[.!?。？！]*/g) || [text];
+            const validChunks = chunks.map(c => c.trim()).filter(c => c.length > 0);
+
+            if (validChunks.length === 0) return;
+
+            isSpeaking = true;
+            let currentChunk = 0;
+
+            // Update UI
+            currentSpeakerBtn = btnElement;
+            currentSpeakerBtn.classList.add('text-[var(--bcg-gold)]');
+            if(currentSpeakerBtn.id === 'tts-btn') currentSpeakerBtn.classList.add('border-[var(--bcg-gold)]');
+            currentSpeakerBtn.querySelector('i').className = "fa-solid fa-stop";
+
+            function playNext() {
+                if (!isSpeaking || currentChunk >= validChunks.length) {
+                    stopSpeech();
+                    return;
+                }
+
+                const utterance = new SpeechSynthesisUtterance(validChunks[currentChunk]);
+                window.currentUtterance = utterance; // Keep reference to prevent iOS Safari GC bug
+                utterance.lang = currentLang === 'en' ? 'en-US' : 'zh-TW';
+
+                const voices = synth.getVoices();
+                let selectedVoice = null;
+
+                if (currentLang === 'en') {
+                    selectedVoice = voices.find(v => v.lang === 'en-GB' && v.name.includes('Male')) || 
+                                    voices.find(v => v.lang === 'en-GB') ||
+                                    voices.find(v => v.lang === 'en-US') ||
+                                    voices.find(v => v.lang.startsWith('en'));
+                } else {
+                    selectedVoice = voices.find(v => v.lang === 'zh-TW') || 
+                                    voices.find(v => v.lang === 'zh-CN') ||
+                                    voices.find(v => v.lang.startsWith('zh'));
+                }
+
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+
+                utterance.onend = () => {
+                    currentChunk++;
+                    playNext();
+                };
+
+                utterance.onerror = (e) => {
+                    console.warn("TTS Error chunk skipped:", e);
+                    currentChunk++;
+                    playNext();
+                };
+
+                synth.speak(utterance);
+            }
+
+            playNext();
+        }
+
+        function toggleSpeech() {
+            if (isSpeaking) {
+                stopSpeech();
+                return;
+            }
+            const activeTab = document.querySelector('.tab-content:not(.hidden)');
+            if (!activeTab) return;
+            
+            const text = extractTextFromElement(activeTab);
+            speakText(text, document.getElementById('tts-btn'));
+        }
+
+        function speakSpecific(btn, containerId) {
+            if (isSpeaking && currentSpeakerBtn === btn) {
+                stopSpeech();
+                return;
+            }
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const text = extractTextFromElement(container);
+            speakText(text, btn);
+        }
+
+        window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+
+        // --- 7. CEFR Quiz Logic ---
+        const cefrQuizData = [
+            // Set 1
+            { id: 1, ans: 'C2', en: "Can understand with ease virtually everything heard or read.", zh: "能毫不費力地理解幾乎所有聽到或讀到的內容。" },
+            { id: 2, ans: 'B2', en: "Can understand the main ideas of complex text on both concrete and abstract topics.", zh: "能理解具體和抽象主題之複雜文章的主要內容。" },
+            { id: 3, ans: 'A1', en: "Can understand and use familiar everyday expressions and very basic phrases.", zh: "能理解並運用熟悉的日常表達方式和最基本的短語。" },
+            { id: 4, ans: 'C1', en: "Can express him/herself fluently and spontaneously without much obvious searching for expressions.", zh: "能流暢自然地表達自我，不需明顯尋找合適的詞彙。" },
+            // Set 2
+            { id: 5, ans: 'B1', en: "Can deal with most situations likely to arise whilst travelling.", zh: "能應付在該語言地區旅遊時可能遇到的大多數情況。" },
+            { id: 6, ans: 'A2', en: "Can describe in simple terms aspects of his/her background.", zh: "能用簡單的詞彙描述自身的背景。" },
+            { id: 7, ans: 'B2', en: "Can produce clear, detailed text on a wide range of subjects.", zh: "能針對廣泛的主題產出清晰、詳細的文本。" },
+            { id: 8, ans: 'A1', en: "Can introduce him/herself and others and can ask and answer questions about personal details.", zh: "能介紹自己與他人，並能針對個人細節提問與回答。" },
+            // Set 3
+            { id: 9, ans: 'A2', en: "Can understand sentences and frequently used expressions related to areas of most immediate relevance.", zh: "能理解與最直接相關領域的句子和常用表達。" },
+            { id: 10, ans: 'B1', en: "Can produce simple connected text on topics which are familiar or of personal interest.", zh: "能針對熟悉或個人感興趣的主題，寫出簡單連貫的文本。" },
+            { id: 11, ans: 'C1', en: "Can use language flexibly and effectively for social, academic and professional purposes.", zh: "能靈活且有效地將語言運用於社交、學術和專業目的。" },
+            { id: 12, ans: 'C2', en: "Can summarise information from different spoken and written sources.", zh: "能彙整來自不同口說與書面來源的資訊。" }
+        ];
+
+        let currentQuizSet = 0; // 0, 1, 2
+        let userAnswers = {}; // { questionId: 'A1' }
+        let isQuizSubmitted = false;
+        const optionsList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            userAnswers = {};
+            isQuizSubmitted = false;
+            
+            const startIdx = currentQuizSet * 4;
+            const currentQuestions = cefrQuizData.slice(startIdx, startIdx + 4);
+            
+            document.getElementById('quiz-progress').innerText = `${currentQuizSet + 1} / 3`;
+            
+            // Hide result & Next Button, Show Submit
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            currentQuestions.forEach((q, index) => {
+                const qNum = startIdx + index + 1;
+                let optionsHtml = optionsList.map(opt => `
+                    <div id="opt-${q.id}-${opt}" onclick="selectQuizOption(${q.id}, '${opt}')" 
+                         class="quiz-option px-4 py-2 rounded-full border border-[var(--border-color)] text-sm font-bold text-[var(--text-muted)] bg-[var(--bg-card)]">
+                        ${opt}
+                    </div>
+                `).join('');
+
+                const html = `
+                    <div class="p-5 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] shadow-sm">
+                        <p class="font-bold text-[var(--text-main)] mb-3 leading-relaxed">
+                            <span class="text-[var(--bcg-gold)] mr-1">Q${qNum}.</span> 
+                            <span class="lang-en">${q.en}</span>
+                            <span class="lang-zh hidden-content">${q.zh}</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+            
+            applyLanguage(); // Ensure new DOM respects language toggle
+        }
+
+        function selectQuizOption(qId, optionVal) {
+            if (isQuizSubmitted) return; // Prevent change after submit
+            
+            userAnswers[qId] = optionVal;
+            
+            // Reset visual states for this question
+            optionsList.forEach(opt => {
+                const el = document.getElementById(`opt-${qId}-${opt}`);
+                if(el) el.classList.remove('selected', 'bg-[var(--bcg-gold)]', 'text-white', 'border-[var(--bcg-gold)]');
+            });
+
+            // Set selected state
+            const selectedEl = document.getElementById(`opt-${qId}-${optionVal}`);
+            if(selectedEl) {
+                selectedEl.classList.add('selected');
+            }
+        }
+
+        function submitQuiz() {
+            if (isQuizSubmitted) return;
+            
+            const startIdx = currentQuizSet * 4;
+            const currentQuestions = cefrQuizData.slice(startIdx, startIdx + 4);
+            
+            // Check if all answered
+            if(Object.keys(userAnswers).length < 4) {
+                alert(currentLang === 'zh' ? '請先回答所有問題！' : 'Please answer all 4 questions!');
+                return;
+            }
+
+            let correctCount = 0;
+            isQuizSubmitted = true;
+
+            currentQuestions.forEach(q => {
+                const selected = userAnswers[q.id];
+                const correct = q.ans;
+                
+                // Color selected
+                const selectedEl = document.getElementById(`opt-${q.id}-${selected}`);
+                if (selected === correct) {
+                    correctCount++;
+                    if(selectedEl) selectedEl.classList.add('correct');
+                } else {
+                    if(selectedEl) selectedEl.classList.add('incorrect');
+                    // Show correct answer
+                    const correctEl = document.getElementById(`opt-${q.id}-${correct}`);
+                    if(correctEl) {
+                        correctEl.classList.add('correct');
+                        correctEl.classList.remove('text-[var(--text-muted)]', 'bg-[var(--bg-card)]');
+                    }
+                }
+            });
+
+            // Show Score
+            const scorePercent = Math.round((correctCount / 4) * 100);
+            const resultDiv = document.getElementById('quiz-result');
+            const scoreSpan = document.getElementById('quiz-score');
+            
+            scoreSpan.innerText = scorePercent;
+            resultDiv.classList.remove('hidden');
+            
+            // Adjust color based on score
+            if(scorePercent === 100) {
+                resultDiv.className = "text-lg font-bold text-[#10b981]";
+            } else if (scorePercent >= 50) {
+                resultDiv.className = "text-lg font-bold text-[var(--bcg-gold)]";
+            } else {
+                resultDiv.className = "text-lg font-bold text-[#ef4444]";
+            }
+
+            // Switch Buttons
+            document.getElementById('quiz-submit-btn').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizSet() {
+            currentQuizSet++;
+            if (currentQuizSet > 2) currentQuizSet = 0; // Loop back
+            renderQuiz();
+        }
+
+        // Initialize first quiz load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+        });
+
+
+        // --- 8. Audio Recorder Logic (Week 2) ---
+        let audioRecorder;
+        let audioChunks = [];
+        const recordBtn = document.getElementById('recordButton');
+        const stopBtn = document.getElementById('stopButton');
+        const playback = document.getElementById('audioPlayback');
+        const downloadLink = document.getElementById('downloadLink');
+        const statusText = document.getElementById('recording-status');
+
+        recordBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                audioRecorder.ondataavailable = event => audioChunks.push(event.data);
+
+                audioRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    
+                    playback.src = audioUrl;
+                    playback.classList.remove('hidden');
+                    
+                    downloadLink.href = audioUrl;
+                    downloadLink.download = 'intro_audio.wav';
+                    downloadLink.classList.remove('hidden');
+                    downloadLink.classList.add('inline-flex');
+
+                    statusText.innerHTML = currentLang === 'zh' ? '錄音完成' : 'Recording Finished';
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                audioRecorder.start();
+                
+                recordBtn.disabled = true;
+                recordBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                stopBtn.disabled = false;
+                stopBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                stopBtn.classList.add('bg-red-600');
+                
+                statusText.innerHTML = (currentLang === 'zh' 
+                    ? '<span class="rec-dot"></span> 錄音中...' 
+                    : '<span class="rec-dot"></span> Recording...');
+
+            } catch (err) {
+                console.error("Mic Error:", err);
+                alert("Microphone access denied.");
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            if (audioRecorder && audioRecorder.state !== 'inactive') {
+                audioRecorder.stop();
+                recordBtn.disabled = false;
+                recordBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                stopBtn.disabled = true;
+                stopBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                stopBtn.classList.remove('bg-red-600');
+            }
+        });
+
+        // --- 9. Video Recorder Logic (Week 1) ---
+        let videoRecorder;
+        let videoChunks = [];
+        const startVideoBtn = document.getElementById('startVideoBtn');
+        const stopVideoBtn = document.getElementById('stopVideoBtn');
+        const liveVideo = document.getElementById('liveVideo');
+        const recordedVideo = document.getElementById('recordedVideo');
+        const downloadVideoLink = document.getElementById('downloadVideoLink');
+        const videoPlaceholder = document.getElementById('cameraPlaceholder');
+        const videoDownloadArea = document.getElementById('videoDownloadArea');
+
+        startVideoBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                
+                liveVideo.srcObject = stream;
+                liveVideo.classList.remove('hidden');
+                recordedVideo.classList.add('hidden');
+                videoPlaceholder.classList.add('hidden');
+                videoDownloadArea.classList.add('hidden');
+
+                videoRecorder = new MediaRecorder(stream);
+                videoChunks = [];
+
+                videoRecorder.ondataavailable = event => videoChunks.push(event.data);
+
+                videoRecorder.onstop = () => {
+                    const blob = new Blob(videoChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    
+                    liveVideo.classList.add('hidden');
+                    recordedVideo.classList.remove('hidden');
+                    recordedVideo.src = url;
+                    
+                    downloadVideoLink.href = url;
+                    downloadVideoLink.download = 'intro_video.webm';
+                    videoDownloadArea.classList.remove('hidden');
+
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                videoRecorder.start();
+
+                startVideoBtn.disabled = true;
+                startVideoBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                stopVideoBtn.disabled = false;
+                stopVideoBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                stopVideoBtn.classList.add('bg-red-600');
+
+            } catch (err) {
+                console.error("Camera Error:", err);
+                alert("Camera/Mic access denied. Please verify permissions.");
+            }
+        });
+
+        stopVideoBtn.addEventListener('click', () => {
+            if (videoRecorder && videoRecorder.state !== 'inactive') {
+                videoRecorder.stop();
+                
+                startVideoBtn.disabled = false;
+                startVideoBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                stopVideoBtn.disabled = true;
+                stopVideoBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                stopVideoBtn.classList.remove('bg-red-600');
+            }
+        });
+
+    </script>
+</body>
+</html>
