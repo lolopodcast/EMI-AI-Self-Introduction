@@ -233,16 +233,20 @@
 
         <!-- Tabs Navigation -->
         <div class="flex justify-center border-b border-[var(--border-color)] mb-8 overflow-x-auto sticky top-16 bg-[var(--bg-body)] z-40 py-2 transition-colors duration-300">
-            <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn active px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+            <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn active px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none inline-flex items-center">
+                <i class="fa-solid fa-bullseye mr-2"></i>
                 <span class="lang-zh hidden-content">專案總覽</span><span class="lang-en">Project Overview</span>
             </button>
-            <button onclick="switchTab('week1')" id="btn-week1" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+            <button onclick="switchTab('week1')" id="btn-week1" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none inline-flex items-center">
+                <i class="fa-solid fa-video mr-2"></i>
                 <span class="lang-zh hidden-content">Week 1: 真人版</span><span class="lang-en">Week 1: Authentic Self</span>
             </button>
-            <button onclick="switchTab('week2')" id="btn-week2" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+            <button onclick="switchTab('week2')" id="btn-week2" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none inline-flex items-center">
+                <i class="fa-solid fa-robot mr-2"></i>
                 <span class="lang-zh hidden-content">Week 2: AI 賦能版</span><span class="lang-en">Week 2: AI-Enhanced Self</span>
             </button>
-            <button onclick="switchTab('cefr')" id="btn-cefr" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none">
+            <button onclick="switchTab('cefr')" id="btn-cefr" class="tab-btn px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none inline-flex items-center">
+                <i class="fa-solid fa-layer-group mr-2"></i>
                 <span class="lang-zh hidden-content">CEFR 參考</span><span class="lang-en">CEFR Levels</span>
             </button>
         </div>
@@ -701,23 +705,21 @@ After we finish, please summarize our chat into a natural 1-minute speech script
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[var(--bg-card)] border-t border-[var(--border-color)] h-auto md:h-8 py-2 md:py-0 mt-8 text-xs flex items-center z-40 relative">
+    <footer class="bg-[var(--bg-card)] border-t border-[var(--border-color)] h-auto md:h-8 py-3 md:py-0 mt-8 text-xs flex items-center z-40 relative">
         <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center justify-between text-[var(--text-muted)] gap-2">
             
             <!-- Left: Copyright & Version -->
-            <div class="flex-1 flex flex-col md:flex-row items-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 text-center md:text-left w-full md:w-auto">
+            <div class="flex flex-col md:flex-row items-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 text-center md:text-left">
                 <span class="truncate">&copy; 2026 EMI-AI by <a href="mailto:smlo@ncnu.edu.tw" class="text-[var(--bcg-green)] hover:text-[var(--bcg-gold)] font-bold transition">Prof. Shihmin Lo</a></span>
                 <span class="hidden md:inline text-[var(--border-color)]">|</span>
-                <span class="whitespace-nowrap">Version: V3.1 (<span id="date-version"></span>)</span>
+                <span class="whitespace-nowrap">Version: V3.2 (<span id="date-version"></span>)</span>
             </div>
 
-            <!-- Center: Instructor Profile -->
-            <div class="flex-1 flex justify-center w-full md:w-auto truncate">
+            <!-- Right: Instructor Profile -->
+            <div class="flex items-center justify-center md:justify-end text-center md:text-right w-full md:w-auto mt-1 md:mt-0">
                 <span>Instructor: <a href="https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo" target="_blank" class="text-[var(--bcg-green)] hover:text-[var(--bcg-gold)] font-bold transition"><i class="fa-solid fa-user-graduate mr-1"></i>Prof. Shihmin Lo</a></span>
             </div>
-
-            <!-- Right: Empty (for balancing) -->
-            <div class="flex-1 hidden md:block w-full md:w-auto"></div>
+            
         </div>
     </footer>
 
@@ -859,6 +861,17 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             stopSpeech();
 
             if (!text || text === "") return;
+
+            // FIX: Prevent Chinese TTS from reading CEFR levels as basement floors
+            // Replaces "B1" with " B one ", ensuring it is spoken as English letters and numbers.
+            if (currentLang === 'zh') {
+                text = text.replace(/A1/g, ' A one ')
+                           .replace(/A2/g, ' A two ')
+                           .replace(/B1/g, ' B one ')
+                           .replace(/B2/g, ' B two ')
+                           .replace(/C1/g, ' C one ')
+                           .replace(/C2/g, ' C two ');
+            }
 
             // Chunk text by punctuation to bypass browser TTS limits
             const chunks = text.match(/[^.!?。？！]+[.!?。？！]*/g) || [text];
