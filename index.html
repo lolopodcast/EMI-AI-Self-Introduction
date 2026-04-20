@@ -4,6 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMI-AI: Personal Introduction</title>
+    
+    <!-- 1. 網域白名單綁定 (Domain Lock) 與防框架嵌入 (Iframe Busting) -->
+    <script>
+        (function() {
+            // 防框架嵌入 (Iframe Busting)
+            if (window.top !== window.self) {
+                try {
+                    window.top.location = window.self.location;
+                } catch (e) {
+                    console.warn("Iframe busting prevented by cross-origin policy, attempting fallback.");
+                }
+            }
+
+            // 網域白名單
+            const allowedDomains = [
+                'lolopodcast.github.io',
+                'localhost',
+                '127.0.0.1',
+                '' // 允許本地端直接開啟檔案 (file://)
+            ];
+            
+            const currentHost = window.location.hostname;
+            
+            // 允許常見的沙盒預覽環境 (為了確保您在 AI 工具或 CodePen 等平台可以預覽)
+            const isSandbox = currentHost.includes('googleusercontent.com') || 
+                              currentHost.includes('sandbox') || 
+                              currentHost.includes('cdpn.io');
+
+            if (currentHost && !allowedDomains.includes(currentHost) && !isSandbox) {
+                // 導向教授官方網頁
+                window.location.href = "https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo";
+            }
+        })();
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -11,8 +46,12 @@
             darkMode: 'class', // Enable manual dark mode toggle
         }
     </script>
+    
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 2. DOMPurify (內容淨化) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
     
     <style>
         /* BCG / Professional Consultant Style - Green & Gold Palette */
@@ -142,7 +181,7 @@
         .quiz-option {
             cursor: pointer;
             transition: all 0.2s ease;
-            user-select: none;
+            user-select: none; /* 防止點擊選項時反白文字 */
         }
         .quiz-option.selected {
             background-color: var(--bcg-gold);
@@ -178,8 +217,14 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Navigation / Header -->
-    <header class="bg-[var(--bg-card)] shadow-md sticky top-0 z-50 border-b border-[var(--border-color)] transition-colors duration-300">
+    <!-- Copyright Toast (智慧版權提示) -->
+    <div id="copyright-toast" class="fixed bottom-6 right-6 bg-[var(--bcg-green)] text-[var(--bcg-gold)] border border-[var(--bcg-gold)] px-5 py-3 rounded shadow-2xl transform transition-all duration-300 translate-y-20 opacity-0 z-[100] flex items-center font-bold tracking-wide select-none pointer-events-none">
+        <i class="fa-solid fa-shield-halved mr-3 text-lg"></i>
+        <span>Intellectual Property of Prof. Shihmin Lo</span>
+    </div>
+
+    <!-- Navigation / Header (Added select-none to protect UI elements) -->
+    <header class="bg-[var(--bg-card)] shadow-md sticky top-0 z-50 border-b border-[var(--border-color)] transition-colors duration-300 select-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 
@@ -231,8 +276,8 @@
             </p>
         </div>
 
-        <!-- Tabs Navigation -->
-        <div class="flex justify-center border-b border-[var(--border-color)] mb-8 overflow-x-auto sticky top-16 bg-[var(--bg-body)] z-40 py-2 transition-colors duration-300">
+        <!-- Tabs Navigation (Added select-none) -->
+        <div class="flex justify-center border-b border-[var(--border-color)] mb-8 overflow-x-auto sticky top-16 bg-[var(--bg-body)] z-40 py-2 transition-colors duration-300 select-none">
             <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn active px-6 py-2 mx-1 text-sm sm:text-base whitespace-nowrap focus:outline-none inline-flex items-center">
                 <i class="fa-solid fa-bullseye mr-2"></i>
                 <span class="lang-zh hidden-content">專案總覽</span><span class="lang-en">Project Overview</span>
@@ -258,13 +303,13 @@
             <div id="tab-overview" class="tab-content fade-in">
                 <div class="grid md:grid-cols-2 gap-6">
                     <div class="consulting-card p-6">
-                        <h3 class="text-xl font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                        <h3 class="text-xl font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                             <i class="fa-solid fa-bullseye mr-2 text-[var(--bcg-gold)]"></i>
                             <span class="lang-zh hidden-content">學習目標</span><span class="lang-en">Objectives</span>
                         </h3>
                         <ul class="space-y-4 text-[var(--text-muted)]">
                             <li class="flex items-start">
-                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs"></i>
+                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs select-none"></i>
                                 <div>
                                     <span class="lang-zh hidden-content block font-bold text-[var(--text-main)]">連結 (Connect)</span>
                                     <span class="lang-en block font-bold text-[var(--text-main)]">Connect</span>
@@ -273,7 +318,7 @@
                                 </div>
                             </li>
                             <li class="flex items-start">
-                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs"></i>
+                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs select-none"></i>
                                 <div>
                                     <span class="lang-zh hidden-content block font-bold text-[var(--text-main)]">口說 (Speak)</span>
                                     <span class="lang-en block font-bold text-[var(--text-main)]">Speak</span>
@@ -282,7 +327,7 @@
                                 </div>
                             </li>
                             <li class="flex items-start">
-                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs"></i>
+                                <i class="fa-solid fa-check mt-1.5 mr-3 text-[var(--bcg-green)] text-xs select-none"></i>
                                 <div>
                                     <span class="lang-zh hidden-content block font-bold text-[var(--text-main)]">升級 (Upgrade)</span>
                                     <span class="lang-en block font-bold text-[var(--text-main)]">Upgrade</span>
@@ -294,11 +339,11 @@
                     </div>
 
                     <div class="consulting-card p-6" style="border-top-color: var(--bcg-green);">
-                        <h3 class="text-xl font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                        <h3 class="text-xl font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                             <i class="fa-solid fa-circle-question mr-2 text-[var(--bcg-green)]"></i>
                             <span class="lang-zh hidden-content">核心四問 (Key Questions)</span><span class="lang-en">The 4 Key Questions</span>
                         </h3>
-                        <p class="text-xs text-[var(--text-muted)] mb-4 italic">
+                        <p class="text-xs text-[var(--text-muted)] mb-4 italic select-none">
                             <span class="lang-zh hidden-content">請參考您填寫的個人資料表下半部：</span>
                             <span class="lang-en">Based on the bottom half of your Personal Info Form:</span>
                         </p>
@@ -331,7 +376,7 @@
             <!-- TAB 2: WEEK 1 -->
             <div id="tab-week1" class="tab-content hidden fade-in">
                 <div class="consulting-card p-8 max-w-4xl mx-auto border-t-4" style="border-top-color: var(--bcg-gold);">
-                    <div class="flex justify-between items-start mb-6 border-b border-[var(--border-color)] pb-4">
+                    <div class="flex justify-between items-start mb-6 border-b border-[var(--border-color)] pb-4 select-none">
                         <div>
                             <span class="bg-[var(--bcg-gold)] text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Week 1 Homework</span>
                             <h2 class="text-2xl font-bold text-[var(--text-main)] mt-2">
@@ -343,9 +388,9 @@
 
                     <div class="space-y-8">
                         <div class="flex">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md">1</div>
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md select-none">1</div>
                             <div class="ml-5">
-                                <h4 class="text-lg font-bold text-[var(--text-main)]">
+                                <h4 class="text-lg font-bold text-[var(--text-main)] select-none">
                                     <span class="lang-zh hidden-content">準備內容</span><span class="lang-en">Prepare Content</span>
                                 </h4>
                                 <p class="text-[var(--text-muted)] mt-1 text-sm">
@@ -356,9 +401,9 @@
                         </div>
 
                         <div class="flex">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md">2</div>
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md select-none">2</div>
                             <div class="ml-5 w-full">
-                                <h4 class="text-lg font-bold text-[var(--text-main)]">
+                                <h4 class="text-lg font-bold text-[var(--text-main)] select-none">
                                     <span class="lang-zh hidden-content">錄製影片 (1 min +/-5 sec)</span><span class="lang-en">Record Video (1 min +/-5 sec)</span>
                                 </h4>
                                 <p class="text-[var(--text-muted)] mt-1 text-sm mb-4">
@@ -367,19 +412,19 @@
                                 </p>
 
                                 <div class="recorder-ui p-4 text-center max-w-lg mx-auto">
-                                    <h5 class="text-sm font-bold text-[var(--bcg-green)] mb-2 uppercase tracking-wide">
+                                    <h5 class="text-sm font-bold text-[var(--bcg-green)] mb-2 uppercase tracking-wide select-none">
                                         <i class="fa-solid fa-video mr-1"></i>
                                         <span class="lang-zh hidden-content">線上錄影</span><span class="lang-en">Web Recorder</span>
                                     </h5>
                                     <div class="relative bg-black rounded-lg overflow-hidden aspect-video mx-auto mb-4 border border-[var(--border-color)] shadow-inner group">
                                         <video id="liveVideo" autoplay muted playsinline class="w-full h-full object-cover"></video>
                                         <video id="recordedVideo" controls playsinline class="w-full h-full object-cover hidden"></video>
-                                        <div id="cameraPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-white/40 bg-gray-900/50">
+                                        <div id="cameraPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-white/40 bg-gray-900/50 select-none">
                                             <i class="fa-solid fa-camera text-4xl mb-2"></i>
                                             <span class="text-xs">Camera Preview</span>
                                         </div>
                                     </div>
-                                    <div class="flex justify-center space-x-3 mb-3">
+                                    <div class="flex justify-center space-x-3 mb-3 select-none">
                                         <button id="startVideoBtn" class="px-4 py-2 bg-[var(--bcg-green)] text-white rounded hover:bg-[#0b382b] transition flex items-center shadow-sm">
                                             <i class="fa-solid fa-circle text-red-400 mr-2 text-[10px] animate-pulse"></i> 
                                             <span class="lang-zh hidden-content">開始錄影</span><span class="lang-en">Start Rec</span>
@@ -388,7 +433,7 @@
                                             <span class="lang-zh hidden-content">停止</span><span class="lang-en">Stop</span>
                                         </button>
                                     </div>
-                                    <div id="videoDownloadArea" class="hidden animate-fade-in">
+                                    <div id="videoDownloadArea" class="hidden animate-fade-in select-none">
                                         <a id="downloadVideoLink" class="inline-flex items-center px-4 py-2 bg-[var(--bcg-gold)] hover:bg-[#b08d4d] text-white text-sm font-bold rounded transition shadow-md cursor-pointer">
                                             <i class="fa-solid fa-download mr-2"></i> 
                                             <span class="lang-zh hidden-content">下載影片</span><span class="lang-en">Download Video</span>
@@ -402,9 +447,9 @@
                         </div>
 
                         <div class="flex">
-                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md">3</div>
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-[var(--bcg-green)] flex items-center justify-center text-[var(--bcg-gold)] font-bold shadow-md select-none">3</div>
                             <div class="ml-5">
-                                <h4 class="text-lg font-bold text-[var(--text-main)]">
+                                <h4 class="text-lg font-bold text-[var(--text-main)] select-none">
                                     <span class="lang-zh hidden-content">上傳與分享</span><span class="lang-en">Upload & Share</span>
                                 </h4>
                                 <p class="text-[var(--text-muted)] mt-1 text-sm">
@@ -420,7 +465,7 @@
             <!-- TAB 3: WEEK 2 -->
             <div id="tab-week2" class="tab-content hidden fade-in">
                 <div class="consulting-card p-8 max-w-5xl mx-auto border-t-4" style="border-top-color: var(--bcg-green);">
-                     <div class="flex justify-between items-start mb-6 border-b border-[var(--border-color)] pb-4">
+                     <div class="flex justify-between items-start mb-6 border-b border-[var(--border-color)] pb-4 select-none">
                         <div>
                             <span class="bg-[var(--bcg-green)] text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Week 2 Homework</span>
                             <h2 class="text-2xl font-bold text-[var(--text-main)] mt-2">
@@ -431,12 +476,12 @@
                     </div>
 
                     <div class="mb-10">
-                        <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center">
+                        <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center select-none">
                              <span class="w-6 h-6 rounded bg-[var(--text-main)] text-[var(--bg-card)] flex items-center justify-center text-xs mr-2">A</span>
                              Step A: Collaborate with ChatGPT (Voice Mode)
                         </h3>
                         <div class="note-box p-4 mb-4 rounded text-sm text-[var(--text-main)]">
-                            <h4 class="font-bold mb-2 flex items-center">
+                            <h4 class="font-bold mb-2 flex items-center select-none">
                                 <i class="fa-solid fa-headphones mr-2"></i>
                                 <span class="lang-zh hidden-content">如何進行語音互動 (Voice Interaction Guide):</span><span class="lang-en">How to Interact (Voice Mode Guide):</span>
                             </h4>
@@ -460,11 +505,11 @@
                             </ul>
                         </div>
                         <div class="mt-4">
-                            <p class="text-xs text-[var(--text-muted)] mb-2 uppercase tracking-wide font-bold">
+                            <p class="text-xs text-[var(--text-muted)] mb-2 uppercase tracking-wide font-bold select-none">
                                 <span class="lang-zh hidden-content">備用指令 (若無法使用語音)</span><span class="lang-en">Backup Text Prompt (If Voice Mode unavailable)</span>
                             </p>
                             <div class="prompt-box p-4 rounded relative group">
-                                <button onclick="copyToClipboard()" class="absolute top-2 right-2 bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[var(--bcg-gold)] text-[var(--text-main)] font-semibold py-1 px-2 rounded shadow-sm text-xs transition flex items-center">
+                                <button onclick="copyToClipboard()" class="absolute top-2 right-2 bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[var(--bcg-gold)] text-[var(--text-main)] font-semibold py-1 px-2 rounded shadow-sm text-xs transition flex items-center select-none">
                                     <i class="fa-regular fa-copy mr-1"></i> 
                                     <span class="lang-zh hidden-content">複製</span><span class="lang-en">Copy</span>
                                 </button>
@@ -481,7 +526,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                     <div class="grid md:grid-cols-2 gap-8">
                         <div>
-                             <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                             <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                                 <span class="w-6 h-6 rounded bg-[var(--text-main)] text-[var(--bg-card)] flex items-center justify-center text-xs mr-2">B</span>
                                 Voice Recording (1 min +/- 5 sec)
                             </h3>
@@ -490,10 +535,10 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                                 <span class="lang-en">Read the AI script. Record and download your audio here.<br><strong class="text-[var(--bcg-gold)]">Note: You can also use other tools to record (especially for Apple/iOS users).</strong></span>
                             </p>
                             <div class="recorder-ui p-4 text-center">
-                                <div id="recording-status" class="text-xs font-bold text-[var(--bcg-green)] mb-3 h-4">
+                                <div id="recording-status" class="text-xs font-bold text-[var(--bcg-green)] mb-3 h-4 select-none">
                                     Ready to Record
                                 </div>
-                                <div class="flex justify-center space-x-4 mb-4">
+                                <div class="flex justify-center space-x-4 mb-4 select-none">
                                     <button id="recordButton" class="w-12 h-12 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center shadow transition-transform active:scale-95" title="Start Recording">
                                         <i class="fa-solid fa-microphone"></i>
                                     </button>
@@ -502,27 +547,27 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                                     </button>
                                 </div>
                                 <audio id="audioPlayback" controls class="w-full h-8 mb-3 hidden"></audio>
-                                <a id="downloadLink" class="hidden inline-flex items-center px-4 py-2 bg-[var(--bcg-green)] hover:bg-[#0b382b] text-white text-sm font-bold rounded transition">
+                                <a id="downloadLink" class="hidden inline-flex items-center px-4 py-2 bg-[var(--bcg-green)] hover:bg-[#0b382b] text-white text-sm font-bold rounded transition select-none cursor-pointer">
                                     <i class="fa-solid fa-download mr-2"></i> Download Audio
                                 </a>
                             </div>
                         </div>
 
                         <div>
-                             <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2">
+                             <h3 class="text-lg font-bold text-[var(--text-main)] mb-4 flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                                 <span class="w-6 h-6 rounded bg-[var(--text-main)] text-[var(--bg-card)] flex items-center justify-center text-xs mr-2">C</span>
                                 Visual (D-ID)
                             </h3>
                             <ul class="text-[var(--text-muted)] text-sm space-y-3">
                                 <li class="flex items-start">
-                                    <i class="fa-solid fa-arrow-up-right-from-square mt-1 mr-2 text-[var(--bcg-green)]"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square mt-1 mr-2 text-[var(--bcg-green)] select-none"></i>
                                     <span>
                                         <span class="lang-zh hidden-content">前往 <a href="https://www.d-id.com/" target="_blank" class="text-[var(--bcg-gold)] hover:underline font-bold">D-ID 網站</a>。</span>
                                         <span class="lang-en">Go to <a href="https://www.d-id.com/" target="_blank" class="text-[var(--bcg-gold)] hover:underline font-bold">D-ID website</a>.</span>
                                     </span>
                                 </li>
                                 <li class="flex items-start">
-                                    <i class="fa-solid fa-image mt-1 mr-2 text-[var(--bcg-green)]"></i>
+                                    <i class="fa-solid fa-image mt-1 mr-2 text-[var(--bcg-green)] select-none"></i>
                                     <span>
                                         <span class="lang-zh hidden-content">上傳專業大頭照 + 剛才下載的錄音檔。</span>
                                         <span class="lang-en">Upload pro photo + the audio file you just downloaded.</span>
@@ -532,7 +577,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                         </div>
                     </div>
                     
-                    <div class="mt-8 bg-[var(--bg-body)] p-4 rounded border border-[var(--border-color)] flex items-start">
+                    <div class="mt-8 bg-[var(--bg-body)] p-4 rounded border border-[var(--border-color)] flex items-start select-none">
                         <i class="fa-solid fa-cloud-arrow-up text-[var(--bcg-green)] mt-1 mr-3"></i>
                         <div>
                             <strong class="block text-[var(--text-main)] mb-1">
@@ -550,7 +595,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             <!-- TAB 4: CEFR (UPDATED) -->
             <div id="tab-cefr" class="tab-content hidden fade-in">
                 <div class="consulting-card p-8 max-w-6xl mx-auto border-t-4" style="border-top-color: #2E8B57;">
-                    <div class="flex justify-between items-start mb-8 border-b border-[var(--border-color)] pb-4">
+                    <div class="flex justify-between items-start mb-8 border-b border-[var(--border-color)] pb-4 select-none">
                         <div>
                             <span class="bg-[#2E8B57] text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Reference</span>
                             <h2 class="text-2xl font-bold text-[var(--text-main)] mt-2">
@@ -569,14 +614,14 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                         
                         <!-- Proficient User -->
                         <div class="space-y-6">
-                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2">
+                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                                 <i class="fa-solid fa-star text-[#B22222] mr-2"></i> 
                                 <span class="lang-zh hidden-content">精通使用者</span><span class="lang-en">Proficient User</span>
                             </h3>
                             
                             <!-- C2 -->
                             <div id="cefr-c2-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
-                                <div class="flex justify-between items-center mb-2">
+                                <div class="flex justify-between items-center mb-2 select-none">
                                     <span class="cefr-badge cefr-c m-0">C2</span>
                                     <button onclick="speakSpecific(this, 'cefr-c2-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
                                 </div>
@@ -588,7 +633,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                             <!-- C1 -->
                             <div id="cefr-c1-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
-                                <div class="flex justify-between items-center mb-2">
+                                <div class="flex justify-between items-center mb-2 select-none">
                                     <span class="cefr-badge cefr-c m-0">C1</span>
                                     <button onclick="speakSpecific(this, 'cefr-c1-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
                                 </div>
@@ -601,14 +646,14 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                         <!-- Independent User -->
                         <div class="space-y-6">
-                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2">
+                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                                 <i class="fa-solid fa-user-check text-[#DAA520] mr-2"></i> 
                                 <span class="lang-zh hidden-content">獨立使用者</span><span class="lang-en">Independent User</span>
                             </h3>
 
                             <!-- B2 -->
                             <div id="cefr-b2-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
-                                <div class="flex justify-between items-center mb-2">
+                                <div class="flex justify-between items-center mb-2 select-none">
                                     <span class="cefr-badge cefr-b m-0">B2</span>
                                     <button onclick="speakSpecific(this, 'cefr-b2-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
                                 </div>
@@ -620,7 +665,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                             <!-- B1 -->
                             <div id="cefr-b1-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
-                                <div class="flex justify-between items-center mb-2">
+                                <div class="flex justify-between items-center mb-2 select-none">
                                     <span class="cefr-badge cefr-b m-0">B1</span>
                                     <button onclick="speakSpecific(this, 'cefr-b1-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
                                 </div>
@@ -633,14 +678,14 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                         <!-- Basic User -->
                         <div class="space-y-6">
-                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2">
+                            <h3 class="text-lg font-bold text-[var(--text-main)] flex items-center border-b border-[var(--border-color)] pb-2 select-none">
                                 <i class="fa-solid fa-seedling text-[#2E8B57] mr-2"></i> 
                                 <span class="lang-zh hidden-content">基礎使用者</span><span class="lang-en">Basic User</span>
                             </h3>
 
                             <!-- A2 -->
                             <div id="cefr-a2-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
-                                <div class="flex justify-between items-center mb-2">
+                                <div class="flex justify-between items-center mb-2 select-none">
                                     <span class="cefr-badge cefr-a m-0">A2</span>
                                     <button onclick="speakSpecific(this, 'cefr-a2-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
                                 </div>
@@ -652,7 +697,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                             <!-- A1 -->
                             <div id="cefr-a1-card" class="p-4 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] relative">
-                                <div class="flex justify-between items-center mb-2">
+                                <div class="flex justify-between items-center mb-2 select-none">
                                     <span class="cefr-badge cefr-a m-0">A1</span>
                                     <button onclick="speakSpecific(this, 'cefr-a1-card')" class="text-[var(--text-muted)] hover:text-[var(--bcg-gold)] transition p-1"><i class="fa-solid fa-volume-high"></i></button>
                                 </div>
@@ -666,7 +711,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
                     <!-- CEFR Quiz Section -->
                     <div class="border-t-2 border-[var(--border-color)] pt-8 mt-4" id="quiz-section">
-                        <div class="flex justify-between items-center mb-6">
+                        <div class="flex justify-between items-center mb-6 select-none">
                             <h3 class="text-xl font-bold text-[var(--text-main)] flex items-center">
                                 <i class="fa-solid fa-clipboard-question text-[var(--bcg-gold)] mr-2"></i>
                                 <span class="lang-zh hidden-content">CEFR 小測驗 (自我挑戰)</span>
@@ -682,7 +727,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                         <div id="quiz-container" class="space-y-4 mb-6"></div>
 
                         <!-- Quiz Controls -->
-                        <div class="flex items-center justify-between border-t border-[var(--border-color)] pt-4">
+                        <div class="flex items-center justify-between border-t border-[var(--border-color)] pt-4 select-none">
                             <div id="quiz-result" class="text-lg font-bold text-[var(--bcg-green)] hidden">
                                 <span class="lang-zh hidden-content">答對率: </span><span class="lang-en">Score: </span>
                                 <span id="quiz-score">0</span>%
@@ -704,8 +749,8 @@ After we finish, please summarize our chat into a natural 1-minute speech script
         </div> <!-- End Content Area -->
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[var(--bg-card)] border-t border-[var(--border-color)] h-auto md:h-8 py-3 md:py-0 mt-8 text-xs flex items-center z-40 relative">
+    <!-- Footer (Added select-none) -->
+    <footer class="bg-[var(--bg-card)] border-t border-[var(--border-color)] h-auto md:h-8 py-3 md:py-0 mt-8 text-xs flex items-center z-40 relative select-none">
         <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center justify-between text-[var(--text-muted)] gap-2">
             
             <!-- Left: Copyright & Version -->
@@ -725,6 +770,78 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
     <!-- Scripts -->
     <script>
+        // --- 3. Smart Right-Click & Shortcut Defense Logic ---
+        function showCopyrightToast() {
+            const toast = document.getElementById('copyright-toast');
+            // Reset animation
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Disable dragging on images, SVGs, and Videos universally
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('img, svg, video').forEach(el => {
+                el.setAttribute('draggable', 'false');
+            });
+        });
+
+        // Smart Right Click handler
+        document.addEventListener('contextmenu', function(e) {
+            // Check if user has selected text
+            const selection = window.getSelection().toString();
+            
+            // Allow right click if text is selected (for dictionary, copy, etc.)
+            if (selection.length > 0) {
+                return; // Let standard context menu appear
+            }
+
+            // Block right click and show toast if clicking on image, video, or empty space without selection
+            e.preventDefault();
+            showCopyrightToast();
+        });
+
+        // Keyboard Shortcut Defense
+        document.addEventListener('keydown', function(e) {
+            // Exemption: Allow Ctrl+C (Copy), Ctrl+A (Select All), Ctrl+P (Print), Ctrl+S (Save)
+            if (e.ctrlKey || e.metaKey) {
+                const key = e.key.toLowerCase();
+                if (key === 'p' || key === 's' || key === 'c' || key === 'a' || key === 'x') {
+                    return; // Allow through
+                }
+            }
+
+            // Block F12 (Developer Tools)
+            if (e.key === 'F12') {
+                e.preventDefault();
+                showCopyrightToast();
+                return;
+            }
+
+            // Block Ctrl+U or Cmd+U (View Source)
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+                e.preventDefault();
+                showCopyrightToast();
+                return;
+            }
+
+            // Block Ctrl+Shift+I / J / C (Developer Tools Shortcuts)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
+                const key = e.key.toLowerCase();
+                if (key === 'i' || key === 'j' || key === 'c') {
+                    e.preventDefault();
+                    showCopyrightToast();
+                    return;
+                }
+            }
+        });
+
+
+        // --- Original Logic Starts Here ---
+
         // --- 1. Dark Mode / Theme Logic ---
         const htmlElement = document.documentElement;
         const themeBtn = document.getElementById('theme-btn');
@@ -835,7 +952,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             }
         }
 
-        // Safely extract text without relying on layout rendering (innerText fails on hidden objects)
         function extractTextFromElement(element) {
             const clone = element.cloneNode(true);
             const classToRemove = currentLang === 'zh' ? '.lang-en' : '.lang-zh';
@@ -843,7 +959,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             
             clone.querySelectorAll('.hidden-content, i, script, style, .recorder-ui, button').forEach(el => el.remove());
             
-            // Add punctuation to block-level elements for proper TTS chunking / pausing
             const blockTags = clone.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, .cefr-badge, .block, dt, dd');
             blockTags.forEach(el => {
                 let t = el.textContent.trim();
@@ -852,7 +967,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                 }
             });
 
-            // Extract pure text content from memory
             let text = clone.textContent || "";
             return text.replace(/\s+/g, ' ').trim();
         }
@@ -862,8 +976,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
 
             if (!text || text === "") return;
 
-            // FIX: Prevent Chinese TTS from reading CEFR levels as basement floors
-            // Replaces "B1" with " B one ", ensuring it is spoken as English letters and numbers.
             if (currentLang === 'zh') {
                 text = text.replace(/A1/g, ' A one ')
                            .replace(/A2/g, ' A two ')
@@ -873,7 +985,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                            .replace(/C2/g, ' C two ');
             }
 
-            // Chunk text by punctuation to bypass browser TTS limits
             const chunks = text.match(/[^.!?。？！]+[.!?。？！]*/g) || [text];
             const validChunks = chunks.map(c => c.trim()).filter(c => c.length > 0);
 
@@ -882,7 +993,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             isSpeaking = true;
             let currentChunk = 0;
 
-            // Update UI
             currentSpeakerBtn = btnElement;
             currentSpeakerBtn.classList.add('text-[var(--bcg-gold)]');
             if(currentSpeakerBtn.id === 'tts-btn') currentSpeakerBtn.classList.add('border-[var(--bcg-gold)]');
@@ -895,7 +1005,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                 }
 
                 const utterance = new SpeechSynthesisUtterance(validChunks[currentChunk]);
-                window.currentUtterance = utterance; // Keep reference to prevent iOS Safari GC bug
+                window.currentUtterance = utterance; 
                 utterance.lang = currentLang === 'en' ? 'en-US' : 'zh-TW';
 
                 const voices = synth.getVoices();
@@ -978,8 +1088,8 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             { id: 12, ans: 'C2', en: "Can summarise information from different spoken and written sources.", zh: "能彙整來自不同口說與書面來源的資訊。" }
         ];
 
-        let currentQuizSet = 0; // 0, 1, 2
-        let userAnswers = {}; // { questionId: 'A1' }
+        let currentQuizSet = 0; 
+        let userAnswers = {}; 
         let isQuizSubmitted = false;
         const optionsList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -994,11 +1104,11 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             
             document.getElementById('quiz-progress').innerText = `${currentQuizSet + 1} / 3`;
             
-            // Hide result & Next Button, Show Submit
             document.getElementById('quiz-result').classList.add('hidden');
             document.getElementById('quiz-submit-btn').classList.remove('hidden');
             document.getElementById('quiz-next-btn').classList.add('hidden');
 
+            let rawHtml = '';
             currentQuestions.forEach((q, index) => {
                 const qNum = startIdx + index + 1;
                 let optionsHtml = optionsList.map(opt => `
@@ -1008,7 +1118,7 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                     </div>
                 `).join('');
 
-                const html = `
+                rawHtml += `
                     <div class="p-5 bg-[var(--section-bg)] rounded-lg border border-[var(--border-color)] shadow-sm">
                         <p class="font-bold text-[var(--text-main)] mb-3 leading-relaxed">
                             <span class="text-[var(--bcg-gold)] mr-1">Q${qNum}.</span> 
@@ -1020,24 +1130,23 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                         </div>
                     </div>
                 `;
-                container.innerHTML += html;
             });
             
-            applyLanguage(); // Ensure new DOM respects language toggle
+            // 使用 DOMPurify 進行安全過濾與注入
+            container.innerHTML = DOMPurify.sanitize(rawHtml);
+            applyLanguage(); 
         }
 
         function selectQuizOption(qId, optionVal) {
-            if (isQuizSubmitted) return; // Prevent change after submit
+            if (isQuizSubmitted) return; 
             
             userAnswers[qId] = optionVal;
             
-            // Reset visual states for this question
             optionsList.forEach(opt => {
                 const el = document.getElementById(`opt-${qId}-${opt}`);
                 if(el) el.classList.remove('selected', 'bg-[var(--bcg-gold)]', 'text-white', 'border-[var(--bcg-gold)]');
             });
 
-            // Set selected state
             const selectedEl = document.getElementById(`opt-${qId}-${optionVal}`);
             if(selectedEl) {
                 selectedEl.classList.add('selected');
@@ -1050,7 +1159,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             const startIdx = currentQuizSet * 4;
             const currentQuestions = cefrQuizData.slice(startIdx, startIdx + 4);
             
-            // Check if all answered
             if(Object.keys(userAnswers).length < 4) {
                 alert(currentLang === 'zh' ? '請先回答所有問題！' : 'Please answer all 4 questions!');
                 return;
@@ -1063,14 +1171,12 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                 const selected = userAnswers[q.id];
                 const correct = q.ans;
                 
-                // Color selected
                 const selectedEl = document.getElementById(`opt-${q.id}-${selected}`);
                 if (selected === correct) {
                     correctCount++;
                     if(selectedEl) selectedEl.classList.add('correct');
                 } else {
                     if(selectedEl) selectedEl.classList.add('incorrect');
-                    // Show correct answer
                     const correctEl = document.getElementById(`opt-${q.id}-${correct}`);
                     if(correctEl) {
                         correctEl.classList.add('correct');
@@ -1079,7 +1185,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                 }
             });
 
-            // Show Score
             const scorePercent = Math.round((correctCount / 4) * 100);
             const resultDiv = document.getElementById('quiz-result');
             const scoreSpan = document.getElementById('quiz-score');
@@ -1087,7 +1192,6 @@ After we finish, please summarize our chat into a natural 1-minute speech script
             scoreSpan.innerText = scorePercent;
             resultDiv.classList.remove('hidden');
             
-            // Adjust color based on score
             if(scorePercent === 100) {
                 resultDiv.className = "text-lg font-bold text-[#10b981]";
             } else if (scorePercent >= 50) {
@@ -1096,22 +1200,19 @@ After we finish, please summarize our chat into a natural 1-minute speech script
                 resultDiv.className = "text-lg font-bold text-[#ef4444]";
             }
 
-            // Switch Buttons
             document.getElementById('quiz-submit-btn').classList.add('hidden');
             document.getElementById('quiz-next-btn').classList.remove('hidden');
         }
 
         function nextQuizSet() {
             currentQuizSet++;
-            if (currentQuizSet > 2) currentQuizSet = 0; // Loop back
+            if (currentQuizSet > 2) currentQuizSet = 0; 
             renderQuiz();
         }
 
-        // Initialize first quiz load
         document.addEventListener('DOMContentLoaded', () => {
             renderQuiz();
         });
-
 
         // --- 8. Audio Recorder Logic (Week 2) ---
         let audioRecorder;
